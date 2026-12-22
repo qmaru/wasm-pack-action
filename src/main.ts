@@ -15,7 +15,7 @@ export async function findVersionLatest(): Promise<string> {
     'https://api.github.com/repos/rustwasm/wasm-pack/releases/latest'
   )
   const body = await response.readBody()
-  return Promise.resolve(JSON.parse(body).tag_name || 'v0.15.0')
+  return Promise.resolve(JSON.parse(body).tag_name || 'v0.15.2')
 }
 
 export async function findVersion(): Promise<string> {
