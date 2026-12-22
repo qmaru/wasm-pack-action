@@ -10,7 +10,9 @@ Install `wasm-pack` by downloading the executable (much faster than `cargo insta
 | :-: | :-: |
 | node16 | node24 |
 | eslint | oxlint |
-| @zeit/ncc | @vercel/ncc |
+| @zeit/ncc | esbuild |
+| CommonJS | ESM |
+| Jest | Vitest |
 
 ## Usage
 

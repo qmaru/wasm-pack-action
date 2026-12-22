@@ -7,7 +7,7 @@ inputs:
     default: 'latest'
 runs:
   using: 'node24'
-  main: 'dist/index.cjs'
+  main: 'dist/index.mjs'
 branding:
   icon: 'package'
   color: 'orange'

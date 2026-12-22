@@ -2,6 +2,7 @@ import * as process from 'node:process'
 import * as path from 'node:path'
 import * as os from 'node:os'
 import { pathToFileURL } from 'node:url'
+import { expect, test } from 'vitest'
 
 test('loads the compiled ESM module and resolves a fixed version', async () => {
   process.env['RUNNER_TEMP'] = os.tmpdir()

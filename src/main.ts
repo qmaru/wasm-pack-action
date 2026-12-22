@@ -4,7 +4,6 @@ import * as tc from '@actions/tool-cache'
 import * as os from 'node:os'
 import * as path from 'node:path'
 import * as process from 'node:process'
-import { fileURLToPath } from 'node:url'
 import { HttpClient } from '@actions/http-client'
 
 const c = new HttpClient('wasm-pack-action')
@@ -73,15 +72,7 @@ export async function run(): Promise<void> {
   }
 }
 
-const isDirectExecution =
-  typeof require !== 'undefined'
-    ? require.main === module
-    : typeof import.meta.url === 'string' &&
-      process.argv[1] !== undefined &&
-      path.resolve(fileURLToPath(import.meta.url)) ===
-        path.resolve(process.argv[1])
-
-if (isDirectExecution) {
+if (import.meta.main) {
   run().then(
     () => core.info('Done'),
     (err) => core.error(err)
